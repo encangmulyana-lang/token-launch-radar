@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">TOKEN LAUNCH RADAR</p>
+    <h1>Which protocol launches the next big token?</h1>
+    <p class="lede">Every protocol below records no token yet. Each is ranked by an implied
+    value worked out from its own figures — its TVL, the market value of listed
+    protocols in its category, its seven-day growth, and how long it has run
+    without a token. Click any row for the full farm plan.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Board controls">
+    <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Scope <select id="scope">
+      <option value="all">All 200 rows</option>
+      <option value="watchlist">Watchlist only (40)</option>
+      <option value="early">Early radar only (160)</option>
+    </select></label>
+    <label>Sort by <select id="sort">
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age without a token</option>
+    </select></label>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <section class="boardwrap">
+    <table id="board">
+      <thead><tr>
+        <th data-k="r">#</th><th data-k="n">Protocol</th><th data-k="c">Category</th>
+        <th data-k="h">Chains</th><th data-k="t">TVL</th><th data-k="g">7d</th>
+        <th data-k="a">Age</th><th data-k="v">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="closeDetail" type="button">Close detail</button>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="model">
+    <h2>How the implied value is worked out</h2>
+    <p>For each protocol the model takes the <strong>median market-cap-to-TVL ratio</strong>
+    of the listed protocols in its own category — its peers — and multiplies the
+    protocol's TVL by that ratio. A category with five or more listed peers stands
+    on its own median; one with three or four is blended half-and-half with the
+    overall median (<span id="overallMedian">…</span>), because a three-protocol median is noisy;
+    fewer than three listed peers falls back to the overall median outright. The
+    ratio is clamped to 0.02x–1.50x so one outlier cannot set the price.</p>
+    <p>Two adjustments follow. <strong>Growth:</strong> the seven-day TVL change,
+    clamped to −50%…+100%, moves the value by half its size. <strong>Age:</strong> a
+    protocol that has run longer without a token scores up to 30% more, on the
+    view that a launch grows likelier the longer a protocol runs. No protocol
+    name is ever special-cased — the same function scores every row.</p>
+    <p class="caveat">An implied value is this radar's own claim, not a prediction
+    that a token will launch, or when. A protocol that records no token may still
+    have one its DefiLlama record does not carry. Farm steps are a plan, not a
+    promise of any reward.</p>
+  </section>
+
+  <section class="live">
+    <h2>Live tokens — the market's own values</h2>
+    <p>These protocols already trade. Their market caps are shown as the market
+    states them, never mixed into the ranked board.</p>
+    <table id="liveTable">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>7d</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <p id="sourceLine"></p>
+    <p>Model peer-median-1 · Built from a sealed DefiLlama snapshot · No network needed to read this page.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
